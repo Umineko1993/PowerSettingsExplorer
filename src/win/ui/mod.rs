@@ -517,6 +517,7 @@ fn refill_lang_combo(state: &mut AppState) {
     unsafe { SendMessageW(state.lang_combo, CB_RESETCONTENT, 0, 0) };
     combo_add_item(state.lang_combo, "Русский");
     combo_add_item(state.lang_combo, "English");
+    combo_add_item(state.lang_combo, "日本語");
     unsafe { SendMessageW(state.lang_combo, CB_SETCURSEL, state.lang.combo_index(), 0) };
     state.suppress_lang_apply = false;
 }
@@ -1352,6 +1353,7 @@ fn save_current_as_preset(state: &mut AppState) {
         let msg = match state.lang {
             Lang::Ru => format!("Не удалось сохранить пресет:\n{err}"),
             Lang::En => format!("Failed to save preset:\n{err}"),
+            Lang::Ja => format!("プリセットを保存できませんでした:\n{err}"),
         };
         set_status(state, msg.replace('\n', " "));
         msg_box(state.hwnd, &msg, t.error_title, MB_OK | MB_ICONERROR);
@@ -1385,6 +1387,7 @@ fn load_preset_from_file(state: &mut AppState) {
             let msg = match state.lang {
                 Lang::Ru => format!("Не удалось загрузить пресет:\n{err}"),
                 Lang::En => format!("Failed to load preset:\n{err}"),
+                Lang::Ja => format!("プリセットを読み込めませんでした:\n{err}"),
             };
             set_status(state, msg.replace('\n', " "));
             msg_box(state.hwnd, &msg, t.error_title, MB_OK | MB_ICONERROR);
@@ -1416,6 +1419,7 @@ fn copy_selected_guid(state: &mut AppState) {
         let msg = match state.lang {
             Lang::Ru => "Не удалось скопировать GUID в буфер обмена.".to_string(),
             Lang::En => "Failed to copy GUID to clipboard.".to_string(),
+            Lang::Ja => "GUID をクリップボードにコピーできませんでした。".to_string(),
         };
         set_status(state, msg);
     }

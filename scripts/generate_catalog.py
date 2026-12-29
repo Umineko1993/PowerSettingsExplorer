@@ -6,6 +6,7 @@ from pathlib import Path
 from catalog_behaviors import explain_en as explain_detail_en_from_lib
 from catalog_behaviors import explain_ru as explain_detail_from_lib
 from catalog_manual_ru import MANUAL
+from catalog_manual_ja import title_ja, body_ja
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "settings_export.csv"
@@ -212,8 +213,10 @@ def main():
         "    pub guid: &'static str,",
         "    pub title_ru: &'static str,",
         "    pub title_en: &'static str,",
+        "    pub title_ja: &'static str,",
         "    pub body_ru: &'static str,",
         "    pub body_en: &'static str,",
+        "    pub body_ja: &'static str,",
         "}",
         "",
         "impl CatalogEntry {",
@@ -221,6 +224,7 @@ def main():
         "        match lang {",
         "            Lang::Ru => self.title_ru,",
         "            Lang::En => self.title_en,",
+        "            Lang::Ja => self.title_ja,",
         "        }",
         "    }",
         "",
@@ -228,6 +232,7 @@ def main():
         "        match lang {",
         "            Lang::Ru => self.body_ru,",
         "            Lang::En => self.body_en,",
+        "            Lang::Ja => self.body_ja,",
         "        }",
         "    }",
         "}",
@@ -242,14 +247,18 @@ def main():
         te = esc(title_en(en_name, g))
         br = esc(body_ru(en_name, g, sg))
         be = esc(body_en(en_name, g, sg))
+        tj = esc(title_ja(clean_en(en_name), g))
+        bj = esc(body_ja(tj, clean_en(en_name), sg, g))
         lines.extend(
             [
                 "    CatalogEntry {",
                 f'        guid: "{g}",',
                 f'        title_ru: "{tr}",',
                 f'        title_en: "{te}",',
+                f'        title_ja: "{tj}",',
                 f'        body_ru: "{br}",',
                 f'        body_en: "{be}",',
+                f'        body_ja: "{bj}",',
                 "    },",
             ]
         )
@@ -265,7 +274,7 @@ def main():
         ]
     )
     OUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Wrote {len(rows)} bilingual entries to {OUT}")
+    print(f"Wrote {len(rows)} trilingual entries to {OUT}")
 
 
 if __name__ == "__main__":

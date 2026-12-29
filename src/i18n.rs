@@ -7,6 +7,7 @@ use std::path::PathBuf;
 pub enum Lang {
     En,
     Ru,
+    Ja,
 }
 
 impl Lang {
@@ -14,6 +15,7 @@ impl Lang {
         match self {
             Lang::En => "en",
             Lang::Ru => "ru",
+            Lang::Ja => "ja",
         }
     }
 
@@ -21,6 +23,7 @@ impl Lang {
         match s.trim().to_ascii_lowercase().as_str() {
             "en" | "eng" | "english" => Some(Lang::En),
             "ru" | "rus" | "russian" | "рус" => Some(Lang::Ru),
+            "ja" | "jp" | "jpn" | "japanese" | "日本語" => Some(Lang::Ja),
             _ => None,
         }
     }
@@ -29,6 +32,7 @@ impl Lang {
         match self {
             Lang::Ru => 0,
             Lang::En => 1,
+            Lang::Ja => 2,
         }
     }
 
@@ -36,6 +40,7 @@ impl Lang {
         match i {
             0 => Some(Lang::Ru),
             1 => Some(Lang::En),
+            2 => Some(Lang::Ja),
             _ => None,
         }
     }
@@ -50,7 +55,9 @@ pub fn detect_system_lang() -> Lang {
     let langid = unsafe { GetUserDefaultUILanguage() };
     let primary = langid & 0x3FF;
     // LANG_RUSSIAN = 0x19
-    if primary == 0x19 {
+    if primary == 0x11 {
+        Lang::Ja
+    } else if primary == 0x19 {
         Lang::Ru
     } else {
         Lang::En
@@ -165,6 +172,7 @@ pub fn ui(lang: Lang) -> &'static UiText {
     match lang {
         Lang::Ru => &UI_RU,
         Lang::En => &UI_EN,
+        Lang::Ja => &UI_JA,
     }
 }
 
@@ -311,8 +319,8 @@ What's inside\n\
 There are {count} settings in this section. Expand it on the left and click any item to read what it does.\n\n\
 Good to know\n\
 The On / Off / Auto buttons apply to individual settings rather than whole sections. To update many settings at once, use Presets in the top toolbar.",
-    unknown_item_body: "About this item\n\
-This tree item isn't directly configurable. Expand it or pick an individual setting inside a section.",
+    unknown_item_body: "この項目について\n\
+このツリー項目自体は直接設定できません。展開するか、セクション内の個別設定を選択してください。",
     power_setting_fallback: "Power setting",
     preset_label: "Preset:",
     preset_apply: "Apply",
@@ -355,6 +363,98 @@ Continue?",
     no_matches: "No settings match the current search or filter.\n\nTry clearing the search box or switching the filter to \"All\".",
 };
 
+
+static UI_JA: UiText = UiText {
+    window_title: "電源設定エクスプローラー",
+    root_label: "電源オプション",
+    loading: "一覧を読み込んでいます…",
+    pick_setting: "左側から設定項目を選択してください",
+    list_loaded: "Windows レジストリから一覧を読み込みました。\n\n\
+左側の項目を選択すると、右側に説明と表示状態（表示／非表示／自動）の選択欄が表示されます。",
+    vis_label: "詳細設定への表示:",
+    vis_on: "表示",
+    vis_off: "非表示",
+    vis_auto: "自動",
+    lang_label: "言語:",
+    error_title: "エラー",
+    registry_read_fail: "レジストリから電源設定を読み取れませんでした（コード {code}）。\n管理者として実行してください。",
+    registry_write_fail: "レジストリに書き込めませんでした（コード {code}）。\n管理者権限が必要です。",
+    richedit_fail: "riched20.dll（Rich Edit）を読み込めませんでした。",
+    elevate_fail: "設定項目の表示状態を変更するには管理者権限が必要です。\n\
+ユーザー アカウント制御（UAC）の確認を許可するか、管理者として実行してください。",
+    elevate_caption: "電源設定エクスプローラー",
+    section_purpose: "概要",
+    section_behavior: "動作",
+    section_practice: "設定時の注意",
+    section_in_group: "このセクション",
+    section_in_list: "この一覧",
+    section_where: "バッテリ駆動／電源接続時の設定場所",
+    section_visibility: "表示状態",
+    no_catalog_body: "この設定について\n\
+この GUID の詳細な説明は、内蔵カタログにまだ登録されていません。\n\n\
+表示状態\n\
+上のボタンで表示・非表示・自動を切り替えられます。変更されるのは Windows の詳細な電源設定画面での表示状態だけで、電源設定値そのものは変更されません。\n\n\
+ヒント\n\
+必要に応じて「GUID をコピー」を使い、技術資料を検索してください。",
+    root_body: "このアプリについて\n\
+左側のツリーには、Windows レジストリから取得した電源設定のセクションと項目が表示されます。通常は隠れている設定を表示したり、詳細な電源設定画面を整理したりできます。\n\n\
+使い方\n\
+左側のセクションを展開して設定項目を選択してください。ここに説明が表示されます。上部の表示・非表示・自動ボタンで、項目の表示状態を変更できます。\n\n\
+表示モード\n\
+• 表示 — Windows の画面に項目を表示します。\n• 非表示 — 値は変更せず、画面から項目を隠します。\n• 自動 — Windows の既定動作に戻します（Attributes を削除）。\n\n\
+変更の確認\n\
+上部の「電源オプション」を開き、詳細な電源設定画面を再表示してください。",
+    group_fallback_hint: "Windows のシステム電源設定をまとめたグループです。",
+    group_body_fmt: "このセクションについて\n\
+{hint}\n\n\
+含まれる項目\n\
+このセクションには {count} 個の設定があります。左側で展開し、項目を選択すると説明を確認できます。\n\n\
+補足\n\
+表示・非表示・自動の切り替えは個々の設定に適用され、セクション全体には適用されません。複数の項目をまとめて変更する場合は、上部のプリセットを使用してください。",
+    unknown_item_body: "この項目について\n\
+このツリー項目自体は直接設定できません。展開するか、セクション内の個別設定を選択してください。",
+    power_setting_fallback: "電源設定",
+    preset_label: "プリセット:",
+    preset_apply: "適用",
+    preset_save: "名前を付けて保存…",
+    preset_load: "読み込み…",
+    preset_builtin_all_auto: "Windows の既定（すべて自動）",
+    preset_builtin_catalog_on: "カタログ登録済みを表示",
+    preset_builtin_essential: "基本設定",
+    preset_builtin_enthusiast: "詳細チューニング",
+    preset_confirm: "ツリー内の {count} 個の設定の表示状態を変更します。\n\
+一括変更の前に復元ポイントを作成することをおすすめします。\n\n\
+続行しますか？",
+    preset_result: "完了しました。\n変更: {changed} 件\n変更なし: {skipped} 件\n書き込みエラー: {errors} 件",
+    preset_save_title: "プリセットを保存",
+    preset_load_title: "プリセットを読み込み",
+    preset_filter: "プリセット (*.preset)",
+    preset_saved: "プリセットを保存しました。",
+    search_placeholder: "設定名または GUID を検索… (Ctrl+F)",
+    search_clear: "✕",
+    filter_all: "すべて",
+    filter_on: "表示のみ",
+    filter_off: "非表示のみ",
+    filter_auto: "自動のみ",
+    filter_catalog: "説明あり",
+    expand_all: "すべて展開",
+    collapse_all: "すべて折りたたむ",
+    refresh_btn: "更新",
+    open_power_btn: "電源オプション",
+    copy_guid_btn: "GUID をコピー",
+    meta_group: "セクション",
+    meta_guid: "GUID",
+    meta_attrs: "Attributes",
+    meta_attrs_default: "なし（既定）",
+    meta_overview: "セクション: {groups}  •  設定: {settings}",
+    status_summary: "セクション: {groups}  •  設定: {settings}  •  表示: {on}  •  非表示: {off}  •  自動: {auto}",
+    status_filtered: "表示中: {shown} / {total}",
+    status_changed: "「{name}」→ {mode}",
+    status_copied: "GUID をコピーしました: {guid}",
+    status_refreshed: "レジストリから一覧を更新しました",
+    no_matches: "検索条件またはフィルターに一致する設定はありません。\n\n検索文字列を消すか、フィルターを「すべて」に変更してください。",
+};
+
 pub fn is_section_header(lang: Lang, line: &str) -> bool {
     let t = line.trim();
     let u = ui(lang);
@@ -392,5 +492,16 @@ pub fn is_section_header(lang: Lang, line: &str) -> bool {
                 | "About this item"
                 | "What this setting is"
                 | "Tip"
+                | "このアプリについて"
+                | "使い方"
+                | "表示モード"
+                | "変更の確認"
+                | "この設定について"
+                | "表示状態"
+                | "ヒント"
+                | "このセクションについて"
+                | "含まれる項目"
+                | "補足"
+                | "この項目について"
         )
 }
