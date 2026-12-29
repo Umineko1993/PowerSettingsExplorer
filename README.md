@@ -1,106 +1,121 @@
+## [WtekSupport/PowerSettingsExplorer: Power Settings Explorer — show or hide Windows Advanced power settings (EN/RU, Win10/11)](https://github.com/WtekSupport/PowerSettingsExplorer) を日本語化しました
+
 # Power Settings Explorer
 
 [![CI](https://github.com/Umineko1993/PowerSettingsExplorer/actions/workflows/ci.yml/badge.svg)](https://github.com/Umineko1993/PowerSettingsExplorer/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Umineko1993/PowerSettingsExplorer?include_prereleases)](https://github.com/Umineko1993/PowerSettingsExplorer/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Windows 10 / 11** utility to show or hide entries in  
-**Power Options → Change plan settings → Change advanced power settings**.
+**Windows 10 / 11** のユーティリティで、
+**｢電源オプション｣→｢プランの設定の変更｣→｢詳細な電源設定の変更｣内の項目を表示又は非表示にします**
 
-Built in **Rust** with **zero crates.io dependencies** (`std` + Win32 FFI only).  
-Changes **visibility only** — never AC/DC timeout or policy values.
+**Rust**で構築されており、**crates.ioへの依存関係は一切ありません**（`std` 及び Win32 FFI のみ）
+**可視性のみに変更**を加えます。AC/DCのタイムアウトやポリシー値には一切影響を与えません
 
 ---
 
-## Features
+## 特長
 
-- Live tree of subgroups and settings from the Windows registry
-- **English / Russian** UI — switch anytime; selection and expand state are kept
-- Sectioned descriptions (Purpose / Behavior / In practice / …)
-- Visibility: **On** · **Off** · **Auto**
-  - **On** — show in Advanced power settings
-  - **Off** — hide (`POWER_ATTRIBUTE_HIDE`)
-  - **Auto** — remove `Attributes` (Windows default)
-- **Visibility presets** — apply a profile to the whole tree at once (built-in + save/load `.preset` files)
-- Requests administrator rights on launch (UAC)
+- Windows レジストリのサブグループと設定のライブツリー
+- 日本語/英語/ロシア語のUI - いつでも切り替え可能。選択状態と展開状態は保持されます
+- 各セクションの説明(目的/動作/実際の運用/…)
+- 表示設定：**On**･**Off**･**自動**
+  - **On** — ｢詳細な電源設定｣に表示する
+  - **Off** — 非表示 (`POWER_ATTRIBUTE_HIDE`)
+  - **自動** — `属性`を削除する (Windowsの既定設定)
+- **視認性プリセット** — ツリー全体にプロファイルを一度に適用する (ビルトイン + 保存/読込 `.preset` ファイル)
+- 起動時に管理者権限を要求します (UAC)
 
-## Download
+## ダウンロード
 
-1. Open [Releases](https://github.com/WtekSupport/PowerSettingsExplorer/releases/latest).
-2. Download `power-settings-explorer.exe`.
-3. Run it and accept the UAC prompt.
+1. [Releases](https://github.com/Umineko1993/PowerSettingsExplorer/releases/latest)を開く
+2. `power-settings-explorer.exe`をダウンロード
+3. 実行し、UACのプロンプトに｢はい｣を選択して下さい
 
-## Requirements
+## 要件
 
 | | |
 |---|---|
 | OS | Windows 10 / 11 x64 |
-| Privileges | Administrator (prompted automatically) |
-| Build | [Rust stable, MSVC toolchain](https://www.rust-lang.org/tools/install) |
+| 権限 | 管理者(自動的に表示されます)|
+| ビルド | [Rust stable, MSVC toolchain](https://www.rust-lang.org/tools/install) |
 
-## Build from source
+##  ソースからビルドする
 
-```powershell
-git clone https://github.com/WtekSupport/PowerSettingsExplorer.git
+```PowerShell
+git clone https://github.com/Umineko1993/PowerSettingsExplorer.git
 cd PowerSettingsExplorer
 cargo build --release
 ```
 
-Binary: `target\release\power-settings-explorer.exe`
+バイナリ: `target\release\power-settings-explorer.exe`
 
-Or: `.\build.ps1`
+又は: `.\build.ps1`
 
-UAC elevation is configured via [`.cargo/config.toml`](.cargo/config.toml)  
-(`/MANIFESTUAC:level='requireAdministrator'`). [`app.manifest`](app.manifest) is a reference copy.
+UACの権限昇格は、以下を通じて設定されます [`.cargo/config.toml`](.cargo/config.toml)  
+(`/MANIFESTUAC:level='requireAdministrator'`). [`app.manifest`](app.manifest) これは参照用コピーです
 
-## Usage
+## 使用方法
 
-1. Launch the `.exe` and approve UAC.
-2. Select a section or setting in the left tree.
-3. Read the description on the right.
-4. For a setting, choose **On / Off / Auto** — written to the registry immediately.
-5. Or pick a **preset**, click **Apply** — visibility is updated for every setting in the tree (confirmation required). A backup snapshot is written under `%LOCALAPPDATA%\PowerSettingsExplorer\backups\` before bulk apply.
-6. **Save as…** stores the current visibility of all settings to `%LOCALAPPDATA%\PowerSettingsExplorer\presets\`. **Load…** applies a `.preset` file from disk.
-7. Close and reopen the Windows **Advanced power settings** dialog to see the result.
+1. `.exe` ファイルを実行し、UAC の確認を承認して下さい
+2. 左側のツリーからセクションまたは設定を選択して下さい
+3. 右側の説明をお読み下さい
+4. 設定として、**On/Off/自動**のいずれかを選択して下さい。 - 直ちにレジストリに書き込みます
+5. あるいは、**プリセット**を選択して**適用**をクリックすると、ツリー内のす全ての設定の表示状態が更新されます(確認が必要です)。一括適用を行う前に、バックアップスナップショットが `%LOCALAPPDATA%\PowerSettingsExplorer\backups\` に保存されます
+6. **｢名前を付けて保存…｣** を選択すると、全ての設定の現在の表示状態が `%LOCALAPPDATA%\PowerSettingsExplorer\presets\` に保存されます。**｢読み込み…｣** を選択すると、ディスク上の `.preset` ファイルが適用されます
+7. Windowsの**詳細な電源設定**ダイアログを閉じてから再度開くと、結果を確認出来ます
 
-### Built-in presets
+### 内蔵プリセット
 
-| Preset | Effect (full tree) |
+| プリセット | 効果(全ツリー) |
 |--------|---------------------|
-| Windows default | **Auto** for every setting |
-| Documented | **On** for catalog entries, **Off** for the rest |
-| Essentials | **On** for sleep, display, battery, power buttons; unnamed OEM entries **Off**; others **Off** |
-| Enthusiast | **On** for processor, disk, PCI, USB, sleep, graphics; unnamed **Off**; others **Off** |
+| Windowsの既定設定 | 全ての設定で**自動** |
+| 記録済み | カタログのエントリについては**On**、それ以外は**Off** |
+| 基本事項 | **On**:スリープ、ディスプレイ、バッテリー、電源ボタン;名称のないOEM項目は**Off**;その他は**Off** |
+| 愛好家 | プロセッサ、ディスク、PCI、USB、スリープ、グラフィックスは**On**;名称の無い項目は**Off**;その他は**Off** |
 
-## Safety
+## 安全
 
-- Prefer a system restore point or registry export before bulk edits.
-- The app mainly sets or deletes the `Attributes` DWORD under existing PowerSettings keys.
-- AC/DC values are left untouched.
+- 一括編集を行う前に、システムの復元ポイントを作成するか、レジストリをエクスポートしておく事をお勧めします
+- このアプリは、主に既存の PowerSettings キーの下にある `属性` DWORD の設定や削除を行います
+- AC/DCの値は変更されません.
 
-See [SECURITY.md](SECURITY.md).
+[SECURITY.md](SECURITY.md)を参照してください。
 
-## Project layout
+## プロジェクトの構成
 
 ```text
 src/
-  main.rs              Entry + elevation
-  i18n.rs              EN / RU UI strings
-  power/               Scan, visibility, bilingual catalog
-  win/                 Win32 FFI, UI, registry, powrprof
-scripts/               Catalog generator, git hooks
-.github/workflows/     CI and release
+  main.rs              平面図＋立面図
+  i18n.rs              JP / EN / RU UI 文字列
+  power/               スキャン、可視性、バイリンガルカタログ
+  win/                 Win32 FFI、UI、レジストリ、powrprof
+scripts/              カタログ生成ツール、Gitフック
+.github/workflows/     CIとリリース
 ```
 
-## Contributing
+## 寄稿
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome — please keep the **no external crates** policy.
+[CONTRIBUTING.md](CONTRIBUTING.md) をご覧下さい。プルリクエストは大歓迎ですが、**外部クレートを使用しない**というポリシーを遵守して下さい
 
-## License
+## ライセンス
 
 [MIT](LICENSE)
 
 ---
+
+## In US
+
+**Power Settings Explorer** — a utility for **Windows 10/11**: shows or hides items in
+**Power Options → Plan Settings → Change advanced settings**.
+
+- **On / Off / Auto** selector — visibility only; does not include the “Plugged in” / “On battery” values
+- **Russian / English** interface, with descriptions organized by sections
+- Run as administrator (UAC)
+- No dependencies on crates.io
+
+Download: [Releases](https://github.com/Umineko1993/PowerSettingsExplorer/releases/latest) → `power-settings-explorer.exe`
+Build: `cargo build --release` → `target\release\power-settings-explorer.exe`
 
 ## По-русски
 
@@ -112,5 +127,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome — please keep the **no ext
 - Запуск от администратора (UAC)
 - Без зависимостей с crates.io
 
-Скачать: [Releases](https://github.com/WtekSupport/PowerSettingsExplorer/releases/latest) → `power-settings-explorer.exe`  
+Скачать: [Releases](https://github.com/Umineko1993/PowerSettingsExplorer/releases/latest) → `power-settings-explorer.exe`  
 Сборка: `cargo build --release` → `target\release\power-settings-explorer.exe`
