@@ -1,7 +1,7 @@
 # Power Settings Explorer
 
-[![CI](https://github.com/WtekSupport/PowerSettingsExplorer/actions/workflows/ci.yml/badge.svg)](https://github.com/WtekSupport/PowerSettingsExplorer/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/WtekSupport/PowerSettingsExplorer?include_prereleases)](https://github.com/WtekSupport/PowerSettingsExplorer/releases/latest)
+[![CI](https://github.com/Umineko1993/PowerSettingsExplorer/actions/workflows/ci.yml/badge.svg)](https://github.com/Umineko1993/PowerSettingsExplorer/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Umineko1993/PowerSettingsExplorer?include_prereleases)](https://github.com/Umineko1993/PowerSettingsExplorer/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Windows 10 / 11** utility to show or hide entries in  
